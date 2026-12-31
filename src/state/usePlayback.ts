@@ -78,6 +78,7 @@ export function usePlayback(durationSec: number): Playback {
     const sync = () => {
       const value = read()
       if (value >= durationSec - 0.05) {
+        anchorT.current = durationSec
         playingRef.current = false
         setPlaying(false)
         setT(durationSec)
